@@ -72,8 +72,8 @@ export default function ContactPage() {
                 <a href="mailto:shawnxachen11@gmail.com" className="block text-accent hover:text-accent/80 transition-colors py-2">
                   shawnxachen11@gmail.com
                 </a>
-                <a href="mailto:shawn@youthforinnocence.org" className="block text-accent hover:text-accent/80 transition-colors py-2">
-                  shawn@youthforinnocence.org
+                <a href="mailto:info@ideproject.org" className="block text-accent hover:text-accent/80 transition-colors py-2">
+                  info@ideproject.org
                 </a>
               </div>
             </div>
