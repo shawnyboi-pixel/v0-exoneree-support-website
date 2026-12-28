@@ -228,6 +228,16 @@ export function AuthForm({ mode }: { mode: 'sign-in' | 'sign-up' }) {
                 ? 'Create Account'
                 : 'Sign In'}
           </Button>
+
+          {isSignUp && (
+            <p className="text-xs text-foreground/60 text-center">
+              By creating an account, you acknowledge our{' '}
+              <Link href="/privacy" className="text-accent underline underline-offset-4 hover:text-accent/80">
+                Privacy Policy
+              </Link>
+              .
+            </p>
+          )}
         </form>
 
         <div className="mt-8 pt-6 border-t border-border/50">

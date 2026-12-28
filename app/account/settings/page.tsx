@@ -16,6 +16,7 @@ import { Label } from '@/components/ui/label'
 import { Textarea } from '@/components/ui/textarea'
 import { Input } from '@/components/ui/input'
 import { AvatarUploader } from '@/components/avatar-uploader'
+import { DeleteAccountSection } from '@/components/delete-account-section'
 import { getUserProfile, updateUserProfile } from '@/app/actions/user'
 import type { AccountType } from '@/lib/account-types'
 
@@ -301,6 +302,10 @@ export default function AccountSettingsPage() {
             )}
           </button>
         </form>
+
+        <div className="mt-12">
+          <DeleteAccountSection />
+        </div>
       </div>
     </main>
   )

@@ -4,10 +4,10 @@ import Link from 'next/link'
 export const metadata: Metadata = {
   title: 'Privacy Policy | The Ide Project',
   description:
-    'How The Ide Project collects, uses, and protects personal information on our website and app.',
+    'How The Ide Project Inc. collects, uses, and protects personal information on our website and mobile app.',
 }
 
-const LAST_UPDATED = 'December 27, 2026'
+const EFFECTIVE_DATE = 'December 27, 2026'
 const CONTACT_EMAIL = 'info@ideproject.org'
 
 function Section({
@@ -37,48 +37,67 @@ function BulletList({ items }: { items: React.ReactNode[] }) {
   )
 }
 
+function EmailLink() {
+  return (
+    <a
+      href={`mailto:${CONTACT_EMAIL}`}
+      className="text-accent underline underline-offset-4 hover:text-accent/80"
+    >
+      {CONTACT_EMAIL}
+    </a>
+  )
+}
+
 export default function PrivacyPolicyPage() {
   return (
     <article className="bg-background py-20 md:py-28">
       <div className="mx-auto max-w-3xl px-6 lg:px-8">
         <header className="mb-12">
           <h1 className="mb-4 font-serif text-4xl font-bold tracking-tight text-foreground md:text-5xl">
-            <span className="text-balance">Privacy Policy</span>
+            <span className="text-balance">Privacy Policy for Ide Project</span>
           </h1>
-          <p className="text-sm text-foreground/60">Last updated: {LAST_UPDATED}</p>
+          <p className="text-sm text-foreground/60">Effective Date: {EFFECTIVE_DATE}</p>
           <p className="mt-6 text-base leading-relaxed text-foreground/80">
-            The Ide Project (&quot;we,&quot; &quot;us,&quot; or &quot;our&quot;) is a youth-led
-            501(c)(3) nonprofit that supports people rebuilding their lives after wrongful
-            conviction. This policy explains what information we collect through our website and
-            our related app (together, the &quot;Services&quot;), how we use it, and the choices
-            you have. We know that many of the people we serve have good reason to be careful
-            with their personal information, so we collect as little as we need.
+            The Ide Project Inc. (&quot;we,&quot; &quot;our,&quot; or &quot;us&quot;), a youth-led
+            501(c)(3) nonprofit, operates the Ide Project website and mobile application
+            (together, the &quot;Services&quot;). This Privacy Policy explains what information we
+            collect, how we use it, whether it is linked to your identity or used for tracking, and
+            how you can manage your data. Many of the people we serve have good reason to be
+            careful with personal information, so we collect only what we need.
           </p>
         </header>
 
-        <Section title="Information we collect">
+        <Section title="1. Information We Collect">
           <p>
-            <strong className="text-foreground">Information you give us</strong>
+            Depending on how you use the Services, we collect the following categories of data:
           </p>
           <BulletList
             items={[
-              'Account details: your name, email address, and password (stored only as a secure hash), and the account type you choose (exoneree, volunteer, or support advisor).',
-              'Profile details you choose to add: a profile photo, bio, location, and phone number. You decide whether your profile is visible to others.',
-              'Messages you send to other members through the Services.',
-              'Questions and answers you post on our guides and Q&A pages.',
-              'Items you save, such as guides and resources.',
-              'Contact form submissions: your name, email address, subject, and message.',
-            ]}
-          />
-          <p>
-            <strong className="text-foreground">Information collected automatically</strong>
-          </p>
-          <BulletList
-            items={[
-              'Session information when you sign in, including your IP address and browser or device type, used to keep your account secure.',
-              'Activity within your account, such as which pages and guides you view or save, used to personalize the Services.',
-              'Basic, aggregated website analytics (page views and general usage) through Vercel Analytics.',
-              'Two small cookies that remember your choices on the welcome screen (see Cookies below).',
+              <span key="contact">
+                <strong className="text-foreground">Contact Info:</strong> your name, email
+                address, phone number, physical address, and other contact information you give
+                us, including through our contact form.
+              </span>,
+              <span key="content">
+                <strong className="text-foreground">User Content:</strong> emails or text messages
+                sent or submitted through the Services (such as member messages, questions,
+                answers, and comments), and photos or videos you upload or share, including your
+                profile photo. Profile details you add, such as a bio and location, are also
+                User Content.
+              </span>,
+              <span key="ids">
+                <strong className="text-foreground">Identifiers:</strong> your user ID and device
+                ID, and cookies that recognize a returning visitor (see Cookies below).
+              </span>,
+              <span key="usage">
+                <strong className="text-foreground">Usage Data:</strong> product interaction data,
+                such as app launches, taps, pages and guides viewed or saved, and features used.
+              </span>,
+              <span key="diag">
+                <strong className="text-foreground">Diagnostics:</strong> crash data, performance
+                data, and other diagnostic data. This also includes basic session information such
+                as IP address and browser or device type.
+              </span>,
             ]}
           />
           <p>
@@ -87,44 +106,80 @@ export default function PrivacyPolicyPage() {
           </p>
         </Section>
 
-        <Section title="How we use your information">
+        <Section title="2. How We Use Information">
           <BulletList
             items={[
-              'To create and secure your account and let you sign in.',
-              'To provide the features of the Services, including guides, saved resources, messaging, and community Q&A.',
-              'To respond to inquiries sent through the contact form and to provide support.',
-              'To improve the Services and understand which resources are most useful.',
-              'To protect the Services and our members from abuse, fraud, and security threats.',
-              'To meet legal obligations.',
+              <span key="func">
+                <strong className="text-foreground">App Functionality:</strong> to operate the
+                Services, create and manage accounts, display user content, respond to inquiries,
+                and support core features such as guides, saved resources, and messaging. We also
+                use information to keep the Services secure and prevent abuse.
+              </span>,
+              <span key="analytics">
+                <strong className="text-foreground">Analytics:</strong> to understand how the
+                Services are used, monitor performance, diagnose crashes, and improve reliability.
+              </span>,
+              <span key="personal">
+                <strong className="text-foreground">Product Personalization:</strong> to tailor
+                content, features, and the overall experience within the Services.
+              </span>,
+            ]}
+          />
+          <p>We also use information as needed to meet legal obligations.</p>
+        </Section>
+
+        <Section title="3. Data Linked to You and Data Not Linked to You">
+          <BulletList
+            items={[
+              <span key="linked">
+                <strong className="text-foreground">Linked to your identity:</strong> Contact Info,
+                User Content, Identifiers, and Usage Data.
+              </span>,
+              <span key="notlinked">
+                <strong className="text-foreground">Not linked to your identity:</strong>{' '}
+                Diagnostics (crash data, performance data, and other diagnostic data) are
+                collected without being linked to your identity.
+              </span>,
             ]}
           />
           <p>
-            We do not sell your personal information, and we do not use it for advertising.
+            Other members can see your name and profile photo in messages and Q&amp;A you take
+            part in. Your fuller profile is visible to others only if you leave profile visibility
+            turned on in your account settings. Messages are not end-to-end encrypted, so please do
+            not share anything through the Services that you would not want the recipient to have.
           </p>
         </Section>
 
-        <Section title="Who can see your information">
-          <BulletList
-            items={[
-              'Other members: your name and profile photo appear in messages and Q&A you take part in. Your fuller profile is visible to others only if you leave profile visibility turned on in your account settings.',
-              'Our team: a small number of authorized Ide Project staff and volunteers can access information as needed to run and support the Services.',
-              'Service providers: we use trusted companies to run the Services. These include Vercel (hosting, analytics, and file storage), Neon (database), and Resend (email delivery). They process information only on our behalf.',
-              'Legal reasons: we may disclose information if required by law, or to protect the safety and rights of our members, the public, or The Ide Project.',
-            ]}
-          />
+        <Section title="4. Tracking">
           <p>
-            Messages are not end-to-end encrypted. Please do not share anything through the
-            Services that you would not want a recipient to have.
+            We do not track you across apps or websites owned by other companies. We do not use
+            your information for advertising, and we do not share it with data brokers or
+            advertisers.
           </p>
         </Section>
 
-        <Section title="Cookies">
-          <p>We use two first-party cookies, each lasting up to one year:</p>
+        <Section title="5. Third-Party Services and Data Sharing">
+          <p>
+            We do not sell your personal information. We may share information with trusted
+            third-party service providers that help us operate the Services. These include Vercel
+            (hosting, analytics, and file storage), Neon (database storage), and Resend (email
+            delivery). They process information only on our behalf.
+          </p>
+          <p>
+            We may also share information as required by law, subpoena, or court order, or to
+            protect the safety and rights of our users or the public. A small number of authorized
+            Ide Project staff and volunteers can access information as needed to run and support
+            the Services.
+          </p>
+        </Section>
+
+        <Section title="6. Cookies">
+          <p>The website uses two first-party cookies, each lasting up to one year:</p>
           <BulletList
             items={[
               <span key="id">
-                <code className="rounded bg-muted px-1.5 py-0.5 text-sm">ide_user_id</code>{' '}
-                is a randomly generated identifier that lets us recognize a returning visitor.
+                <code className="rounded bg-muted px-1.5 py-0.5 text-sm">ide_user_id</code> is a
+                randomly generated identifier that lets us recognize a returning visitor.
               </span>,
               <span key="pref">
                 <code className="rounded bg-muted px-1.5 py-0.5 text-sm">
@@ -136,87 +191,85 @@ export default function PrivacyPolicyPage() {
             ]}
           />
           <p>
-            You can clear these cookies at any time in your browser settings or by using the
-            reset option in the site header.
+            You can clear these cookies at any time in your browser settings or by using the reset
+            option in the site header.
           </p>
         </Section>
 
-        <Section title="How long we keep information">
+        <Section title="7. Data Retention and Deletion">
           <p>
-            We keep account information for as long as your account is active. Contact form
-            messages are kept in our email inbox for as long as needed to respond and keep
-            records. When you ask us to delete your account, we remove your profile, saved
-            items, and uploaded photo. Messages you sent to other members and Q&A posts may be
-            deleted or anonymized. We may keep limited information where the law requires or to
-            resolve disputes and prevent abuse.
+            We keep your personal information only for as long as necessary to provide the Services
+            and fulfill the purposes described in this policy.
+          </p>
+          <p>
+            <strong className="text-foreground">Delete your account yourself.</strong> Sign in, go
+            to <em>My Account</em>, then <em>Settings</em>, and choose <em>Delete my account</em>.
+            Deleting your account permanently removes your profile, photo, saved items, activity,
+            questions, comments, and messages you sent. This cannot be undone.
+          </p>
+          <p>
+            <strong className="text-foreground">Or ask us.</strong> You may also request access to,
+            correction of, or deletion of your personal data or account at any time by emailing us
+            at <EmailLink />. We will process deletion requests within 30 days. We may keep limited
+            information where the law requires or to resolve disputes and prevent abuse. Contact
+            form emails are kept in our inbox only as long as needed to respond and keep records.
           </p>
         </Section>
 
-        <Section title="Your choices and rights">
-          <BulletList
-            items={[
-              'Access and update: you can view and edit your profile information in your account settings.',
-              'Visibility: you can hide your profile from other members in your account settings.',
-              'Delete: you can ask us to delete your account and personal information.',
-              'Copy: you can ask for a copy of the personal information we hold about you.',
-            ]}
-          />
+        <Section title="8. Children's Privacy">
           <p>
-            To make a request, email us at{' '}
+            The Services are not intended to knowingly collect personal information from children
+            under the age of 13 without verifiable parental consent. If you believe a child under
+            13 has provided personal information through the Services, please contact us at{' '}
+            <EmailLink /> so we can delete it.
+          </p>
+        </Section>
+
+        <Section title="9. Security">
+          <p>
+            We use reasonable administrative and technical measures to protect your information,
+            including encrypted connections (HTTPS), hashed passwords, and restricted access to our
+            systems. No method of electronic storage or transmission is 100% secure, so please use
+            a strong, unique password and sign out on shared devices.
+          </p>
+        </Section>
+
+        <Section title="10. Not Legal Advice">
+          <p>
+            The guides and resources in the Services are for general information only. They are not
+            legal, financial, medical, or mental health advice, and using them does not create a
+            professional relationship with us.
+          </p>
+        </Section>
+
+        <Section title="11. Changes to This Policy">
+          <p>
+            We may update this Privacy Policy from time to time. When we do, we will post the
+            updated version on this page and update the Effective Date above.
+          </p>
+        </Section>
+
+        <Section title="12. Contact Us">
+          <p>If you have any questions about this Privacy Policy or your data, please contact us:</p>
+          <address className="not-italic leading-relaxed text-foreground/80">
+            The Ide Project Inc.
+            <br />
+            Email: <EmailLink />
+            <br />
+            Website:{' '}
             <a
-              href={`mailto:${CONTACT_EMAIL}`}
+              href="https://ideproject.org"
               className="text-accent underline underline-offset-4 hover:text-accent/80"
             >
-              {CONTACT_EMAIL}
+              https://ideproject.org
             </a>
-            . We may need to confirm it is really you before acting on the request. Depending on
-            where you live, you may have additional rights under local privacy laws, and we will
-            honor them.
-          </p>
-        </Section>
-
-        <Section title="Security">
+            <br />
+            6600 Trail Bluff Dr.
+            <br />
+            EIN: 42-3444456
+          </address>
           <p>
-            We protect information with measures such as encrypted connections (HTTPS), hashed
-            passwords, and restricted access to our systems. No online service can be completely
-            secure, so please use a strong, unique password and sign out on shared devices.
-          </p>
-        </Section>
-
-        <Section title="Children">
-          <p>
-            The Services are not directed to children under 13, and we do not knowingly collect
-            personal information from them. If you believe a child has given us personal
-            information, contact us and we will delete it.
-          </p>
-        </Section>
-
-        <Section title="Not legal advice">
-          <p>
-            The guides and resources on the Services are for general information only. They are
-            not legal, financial, medical, or mental health advice, and using them does not
-            create a professional relationship with us.
-          </p>
-        </Section>
-
-        <Section title="Changes to this policy">
-          <p>
-            We may update this policy from time to time. When we do, we will change the
-            &quot;Last updated&quot; date above, and for significant changes we will post a
-            notice on the Services.
-          </p>
-        </Section>
-
-        <Section title="Contact us">
-          <p>
-            Questions about this policy or your information? Email{' '}
-            <a
-              href={`mailto:${CONTACT_EMAIL}`}
-              className="text-accent underline underline-offset-4 hover:text-accent/80"
-            >
-              {CONTACT_EMAIL}
-            </a>{' '}
-            or use our{' '}
+            You can also use our{' '}
             <Link
               href="/contact"
               className="text-accent underline underline-offset-4 hover:text-accent/80"
@@ -225,13 +278,6 @@ export default function PrivacyPolicyPage() {
             </Link>
             .
           </p>
-          <address className="not-italic text-sm leading-relaxed text-foreground/70">
-            The Ide Project
-            <br />
-            6600 Trail Bluff Dr.
-            <br />
-            EIN: 42-3444456
-          </address>
         </Section>
       </div>
     </article>
