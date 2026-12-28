@@ -45,6 +45,12 @@ export function SiteFooter() {
               >
                 Support Organizations
               </Link>
+              <Link
+                href="/privacy"
+                className="text-sm text-foreground/60 transition-colors hover:text-foreground lg:text-base"
+              >
+                Privacy Policy
+              </Link>
             </nav>
           </div>
 
